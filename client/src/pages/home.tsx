@@ -111,7 +111,7 @@ export default function Home() {
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
             </Link>
-            <Link href="/booking">
+            <Link href="/services">
               <Button 
                 size="lg" 
                 variant="outline" 
