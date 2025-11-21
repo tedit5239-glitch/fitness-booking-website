@@ -153,6 +153,80 @@ export default function Booking() {
   return (
     <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8 bg-background">
       <div className="max-w-7xl mx-auto">
+        {/* Pricing Plans Section */}
+        <div className="mb-20">
+          <div className="text-center mb-12">
+            <Badge className="mb-4" variant="secondary" data-testid="badge-pricing-plans">
+              Pricing Plans
+            </Badge>
+            <h2 className="text-4xl sm:text-5xl font-bold mb-4">
+              Choose Your Path to Success
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Flexible options to match your commitment level and budget
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto mb-12">
+            {services?.map((service, index) => {
+              const isPopular = service.name === "Monthly Coaching";
+              return (
+                <Card 
+                  key={service.id}
+                  className={`relative overflow-hidden hover-elevate active-elevate-2 transition-all duration-300 ${
+                    isPopular ? 'border-primary shadow-lg shadow-primary/20 lg:scale-105' : ''
+                  }`}
+                  data-testid={`card-pricing-${index}`}
+                >
+                  {isPopular && (
+                    <div className="absolute top-0 right-0 bg-gradient-to-br from-primary to-secondary text-white px-4 py-1 text-sm font-semibold rounded-bl-lg">
+                      Most Popular
+                    </div>
+                  )}
+                  <CardHeader className="text-center pb-8">
+                    <CardTitle className="text-2xl mb-2">{service.name}</CardTitle>
+                    <CardDescription className="text-sm mb-4">{service.description}</CardDescription>
+                    <div className="flex items-baseline justify-center gap-1">
+                      <span className="text-4xl font-bold">₹{service.price.toLocaleString()}</span>
+                      {service.duration > 0 && (
+                        <span className="text-muted-foreground">/{service.duration}min</span>
+                      )}
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-3 mb-6">
+                      {service.features.map((feature, fIndex) => (
+                        <li key={fIndex} className="flex items-start gap-2">
+                          <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
+                          <span className="text-sm">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <Button 
+                      className="w-full" 
+                      variant={isPopular ? "default" : "outline"}
+                      size="lg"
+                      onClick={() => {
+                        setSelectedServiceId(service.id);
+                        // Scroll to booking form
+                        const bookingSection = document.getElementById('booking-form');
+                        if (bookingSection) {
+                          bookingSection.scrollIntoView({ behavior: 'smooth' });
+                        }
+                      }}
+                      data-testid={`button-select-plan-${index}`}
+                    >
+                      Select Plan
+                      <CalendarIcon className="ml-2 w-4 h-4" />
+                    </Button>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+          <Separator className="my-12" />
+        </div>
+
         <div className="text-center mb-12">
           <Badge className="mb-4" data-testid="badge-booking">Book Appointment</Badge>
           <h1 className="text-4xl sm:text-5xl font-bold mb-4">
@@ -162,6 +236,8 @@ export default function Booking() {
             Choose your service, pick a convenient time, and start your transformation journey
           </p>
         </div>
+
+        <div id="booking-form" className="scroll-mt-20"></div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Left: Service Selection & Calendar */}
