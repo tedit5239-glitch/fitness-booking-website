@@ -15,7 +15,7 @@ import { useToast } from "@/hooks/use-toast";
 import { insertAppointmentSchema, type Service } from "@shared/schema";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useLocation } from "wouter";
-import { CheckCircle2, Clock, IndianRupee, Calendar as CalendarIcon, User, Mail, Phone } from "lucide-react";
+import { CheckCircle2, Clock, IndianRupee, Calendar as CalendarIcon, User, Mail, Phone, Star } from "lucide-react";
 import { format } from "date-fns";
 
 const timeSlots = [
@@ -169,7 +169,7 @@ export default function Booking() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto mb-12">
             {services?.map((service, index) => {
-              const isPopular = service.name === "Monthly Coaching";
+              const isPopular = service.name === "90 Days Transformation";
               return (
                 <Card 
                   key={service.id}
@@ -223,6 +223,145 @@ export default function Booking() {
                 </Card>
               );
             })}
+          </div>
+          <Separator className="my-12" />
+        </div>
+
+        {/* Testimonials Section */}
+        <div className="mb-20">
+          <div className="text-center mb-12">
+            <Badge className="mb-4" variant="secondary" data-testid="badge-testimonials">
+              <Star className="w-4 h-4 mr-2 fill-yellow-400" />
+              Success Stories
+            </Badge>
+            <h2 className="text-4xl sm:text-5xl font-bold mb-4">
+              Trusted by Hundreds of Happy Clients
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Join thousands who have transformed their lives with our expert coaching
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {/* Testimonial 1 */}
+            <Card className="hover-elevate active-elevate-2 transition-all duration-300" data-testid="testimonial-1">
+              <CardHeader>
+                <div className="flex items-center gap-1 mb-2">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+                <CardTitle className="text-lg">Extraordinary Results in 90 Days!</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground mb-4">
+                  "I never believed I could transform so quickly. The coaches here are truly dedicated and the meal plans are actually delicious! Lost 12kg and gained confidence beyond measure. This is life-changing!"
+                </p>
+                <p className="font-semibold">Priya Sharma, Delhi</p>
+                <p className="text-sm text-muted-foreground">Completed 90 Days Transformation</p>
+              </CardContent>
+            </Card>
+
+            {/* Testimonial 2 */}
+            <Card className="hover-elevate active-elevate-2 transition-all duration-300" data-testid="testimonial-2">
+              <CardHeader>
+                <div className="flex items-center gap-1 mb-2">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+                <CardTitle className="text-lg">Best Investment for My Health</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground mb-4">
+                  "The personalized approach makes all the difference. Every suggestion is tailored to my lifestyle. My strength has doubled and I feel energized every single day. Worth every rupee!"
+                </p>
+                <p className="font-semibold">Rajesh Kumar, Bangalore</p>
+                <p className="text-sm text-muted-foreground">3 Months into Coaching</p>
+              </CardContent>
+            </Card>
+
+            {/* Testimonial 3 */}
+            <Card className="hover-elevate active-elevate-2 transition-all duration-300" data-testid="testimonial-3">
+              <CardHeader>
+                <div className="flex items-center gap-1 mb-2">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+                <CardTitle className="text-lg">Professional Guidance That Actually Works</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground mb-4">
+                  "After trying countless programs, this one finally delivered real results. The video consultations keep me accountable and motivated. I'm recommending everyone I know!"
+                </p>
+                <p className="font-semibold">Anjali Mehta, Mumbai</p>
+                <p className="text-sm text-muted-foreground">Monthly Coaching Member</p>
+              </CardContent>
+            </Card>
+
+            {/* Testimonial 4 */}
+            <Card className="hover-elevate active-elevate-2 transition-all duration-300" data-testid="testimonial-4">
+              <CardHeader>
+                <div className="flex items-center gap-1 mb-2">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+                <CardTitle className="text-lg">Affordable Excellence</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground mb-4">
+                  "I was skeptical about affordability affecting quality. Not here! The meal plans are budget-friendly, the workouts are scientifically designed, and the support is incredible. Best decision ever!"
+                </p>
+                <p className="font-semibold">Vikram Singh, Pune</p>
+                <p className="text-sm text-muted-foreground">Completed Initial Consultation</p>
+              </CardContent>
+            </Card>
+
+            {/* Testimonial 5 */}
+            <Card className="hover-elevate active-elevate-2 transition-all duration-300" data-testid="testimonial-5">
+              <CardHeader>
+                <div className="flex items-center gap-1 mb-2">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+                <CardTitle className="text-lg">Life-Changing Experience</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground mb-4">
+                  "Started with zero confidence, ended up feeling like a superhero! The live sessions kept me motivated, the nutritionists answered all my silly questions, and now I'm a completely new person!"
+                </p>
+                <p className="font-semibold">Neha Gupta, Hyderabad</p>
+                <p className="text-sm text-muted-foreground">90 Days Transformation Graduate</p>
+              </CardContent>
+            </Card>
+
+            {/* Testimonial 6 */}
+            <Card className="hover-elevate active-elevate-2 transition-all duration-300" data-testid="testimonial-6">
+              <CardHeader>
+                <div className="flex items-center gap-1 mb-2">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+                <CardTitle className="text-lg">Dream Body, Real Results</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground mb-4">
+                  "Everyone asks what's my secret now! The coaches understand the Indian lifestyle perfectly - they work with what we eat and do. This is the ONLY program that gets it right!"
+                </p>
+                <p className="font-semibold">Arjun Patel, Ahmedabad</p>
+                <p className="text-sm text-muted-foreground">6 Months into Program</p>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="text-center mt-12">
+            <p className="text-lg font-semibold text-primary mb-4">
+              ✓ 500+ Transformations | ✓ 98% Success Rate | ✓ Money-Back Guarantee
+            </p>
           </div>
           <Separator className="my-12" />
         </div>
